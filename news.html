@@ -44,17 +44,35 @@
   <main id="main">
   <div class="banner" aria-hidden="true"><div class="photo"></div></div>
   <div class="page-title"><h1>News &amp; Events</h1><p>[One line about staying up to date]</p></div>
-  <section class="wrap grid">
-    <h2>Upcoming events</h2>
-    <div class="card event"><span class="date">[DD MMM YYYY]</span><h3>[Event name]</h3><p>[Time · Place]</p><p>[Short description]</p></div>
-    <div class="card event"><span class="date">[DD MMM YYYY]</span><h3>[Event name]</h3><p>[Time · Place]</p><p>[Short description]</p></div>
-    <div class="card event"><span class="date">[DD MMM YYYY]</span><h3>[Event name]</h3><p>[Time · Place]</p><p>[Short description]</p></div>
+  <section class="wrap slider" aria-labelledby="upcoming-events">
+    <div class="slider-head">
+      <h2 id="upcoming-events">Upcoming events</h2>
+      <div class="slider-nav">
+        <button class="slider-btn prev" type="button" aria-label="Previous events" aria-controls="events-track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="slider-btn next" type="button" aria-label="Next events" aria-controls="events-track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <!-- SETUP: one card per event, soonest first. Copy a card to add more. -->
+    <div class="slider-track" id="events-track" tabindex="0" aria-label="Upcoming events – scroll sideways for more">
+      <div class="card event"><span class="date">[DD MMM YYYY]</span><h3>[Event name]</h3><p>[Time · Place]</p><p>[Short description]</p></div>
+      <div class="card event"><span class="date">[DD MMM YYYY]</span><h3>[Event name]</h3><p>[Time · Place]</p><p>[Short description]</p></div>
+      <div class="card event"><span class="date">[DD MMM YYYY]</span><h3>[Event name]</h3><p>[Time · Place]</p><p>[Short description]</p></div>
+    </div>
   </section>
-  <section class="wrap grid">
-    <h2>Latest news</h2>
-    <article class="card"><div class="ph">[ IMAGE ]</div><span class="tag">[DD MMM YYYY]</span><h3>[Headline]</h3><p>[Two or three sentences about what happened.]</p></article>
-    <article class="card"><div class="ph">[ IMAGE ]</div><span class="tag">[DD MMM YYYY]</span><h3>[Headline]</h3><p>[Two or three sentences about what happened.]</p></article>
-    <article class="card"><div class="ph">[ IMAGE ]</div><span class="tag">[DD MMM YYYY]</span><h3>[Headline]</h3><p>[Two or three sentences about what happened.]</p></article>
+  <section class="wrap slider" aria-labelledby="latest-news">
+    <div class="slider-head">
+      <h2 id="latest-news">Latest news</h2>
+      <div class="slider-nav">
+        <button class="slider-btn prev" type="button" aria-label="Previous news" aria-controls="news-track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="slider-btn next" type="button" aria-label="Next news" aria-controls="news-track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <!-- SETUP: one card per news item, newest first. Copy a card to add more. -->
+    <div class="slider-track" id="news-track" tabindex="0" aria-label="Latest news – scroll sideways for more">
+      <article class="card"><div class="ph">[ IMAGE ]</div><span class="tag">[DD MMM YYYY]</span><h3>[Headline]</h3><p>[Two or three sentences about what happened.]</p></article>
+      <article class="card"><div class="ph">[ IMAGE ]</div><span class="tag">[DD MMM YYYY]</span><h3>[Headline]</h3><p>[Two or three sentences about what happened.]</p></article>
+      <article class="card"><div class="ph">[ IMAGE ]</div><span class="tag">[DD MMM YYYY]</span><h3>[Headline]</h3><p>[Two or three sentences about what happened.]</p></article>
+    </div>
   </section>
   </main>
   <footer class="site-footer">

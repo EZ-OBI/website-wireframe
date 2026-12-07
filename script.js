@@ -267,9 +267,10 @@
   }
   })();
 
-  /* ---------- Home page: projects slider ----------
+  /* ---------- Sliders (projects, stories, news, events) ----------
      Arrow buttons move one card at a time; with a mouse the cards can also be dragged,
-     and on touch screens they swipe. Cards always come to rest lined up. */
+     and on touch screens they swipe. Cards always come to rest lined up.
+     Every 3 seconds a slider moves on by itself (see "Automatic sliding" below). */
   (function () {
     var sliders = document.querySelectorAll('.slider');
     for (var n = 0; n < sliders.length; n++) (function (slider) {
@@ -327,6 +328,63 @@
         setTimeout(function () { track.removeEventListener('click', block, true); }, 0);
       });
       track.addEventListener('dragstart', function (e) { e.preventDefault(); });  /* no "ghost" link image */
+
+      /* Automatic sliding: one card every 3 seconds, back to the start after the last.
+         It waits while the mouse is over the slider, while it is used with the keyboard,
+         while it is off screen or the tab is hidden, and restarts its 3 seconds after any
+         arrow, drag or swipe. A pause/play button stops it for good. Off for "reduce motion". */
+      if (reduceMotion) return;
+      var DELAY = 3000, timer = 0;
+      var hovering = false, keyboard = false, visible = true, stopped = false;
+      var nav = slider.querySelector('.slider-nav');
+      var pause = document.createElement('button');
+      pause.type = 'button';
+      pause.className = 'slider-btn pause';
+      pause.innerHTML = '<svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>' +
+                        '<svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
+      var setStopped = function (v) {
+        stopped = v;
+        pause.setAttribute('aria-pressed', v ? 'true' : 'false');
+        pause.setAttribute('aria-label', v ? 'Start automatic sliding' : 'Pause automatic sliding');
+        schedule();
+      };
+      pause.addEventListener('click', function () { setStopped(!stopped); });
+      if (nav) nav.insertBefore(pause, nav.firstChild);
+
+      var tick = function () {
+        var max = track.scrollWidth - track.clientWidth;
+        if (max > 2 && !down) {
+          if (track.scrollLeft >= max - 2) track.scrollTo({ left: 0, behavior: 'smooth' });
+          else track.scrollBy({ left: step(), behavior: 'smooth' });
+        }
+        schedule();
+      };
+      var schedule = function () {               /* (re)start the 3 seconds */
+        clearTimeout(timer);
+        if (stopped || hovering || keyboard || !visible || document.hidden) return;
+        timer = setTimeout(tick, DELAY);
+      };
+      slider.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hovering = true; schedule(); } });
+      slider.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { hovering = false; schedule(); } });
+      slider.addEventListener('focusin', function (e) {
+        var kb = false; try { kb = e.target.matches(':focus-visible'); } catch (err) { kb = true; }
+        if (kb && e.target !== pause) { keyboard = true; schedule(); }
+      });
+      slider.addEventListener('focusout', function (e) {
+        if (!slider.contains(e.relatedTarget)) { keyboard = false; schedule(); }
+      });
+      /* Someone used it: give them a fresh 3 seconds */
+      track.addEventListener('pointerdown', schedule);
+      track.addEventListener('touchstart', schedule, { passive: true });
+      if (prev) prev.addEventListener('click', schedule);
+      if (next) next.addEventListener('click', schedule);
+      document.addEventListener('visibilitychange', schedule);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          visible = entries[0].isIntersecting; schedule();
+        }, { threshold: 0.4 }).observe(track);
+      }
+      setStopped(false);
     })(sliders[n]);
   })();
 

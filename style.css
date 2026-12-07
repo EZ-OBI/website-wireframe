@@ -278,6 +278,11 @@ article.card .tag{margin-bottom:8px}
 .slider-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .slider-btn:hover:not(:disabled){background:var(--green);border-color:var(--green);color:#fff}
 .slider-btn:disabled{opacity:.35;cursor:default}
+/* Pause/play for automatic sliding (added by script.js) */
+.slider-btn.pause svg{width:16px;height:16px}
+.slider-btn.pause .i-play{fill:currentColor;stroke:none}
+.slider-btn.pause .i-play,.slider-btn.pause[aria-pressed="true"] .i-pause{display:none}
+.slider-btn.pause[aria-pressed="true"] .i-play{display:block}
 /* The track scrolls sideways and snaps to each card; the padding leaves room for card shadows */
 .slider-track{display:flex;gap:var(--s3);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;
   padding:8px 6px 24px;margin:-8px -6px -8px;scroll-padding-left:6px;cursor:grab}
