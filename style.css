@@ -131,6 +131,26 @@ html{scroll-behavior:smooth}
 .map{height:320px}
 article.card .tag{margin-bottom:8px}
 
+/* ---------- Projects: whole card is clickable, each opens its own page ---------- */
+.project-card{position:relative;transition:border-color .25s,box-shadow .25s,transform .25s}
+.project-card h3 a{text-decoration:none}
+.project-card h3 a::after{content:"";position:absolute;inset:0;border-radius:12px}
+.project-card:hover{border-color:var(--cyan);box-shadow:0 8px 24px rgba(11,18,48,.12);transform:translateY(-2px)}
+.project-card:focus-within{outline:3px solid var(--cyan);outline-offset:3px}
+.project-card h3 a:focus-visible{outline:0}
+.project-card .more{font-size:14px;font-weight:600;color:var(--navy);margin-left:8px}
+/* A single project's page */
+.crumbs{font-size:14px;margin-bottom:8px;color:#334}
+.crumbs a{color:var(--navy);font-weight:600}
+.project-photo{height:340px}
+.updates{list-style:none;padding:0;margin:0 0 24px}
+.updates li{border-left:3px solid var(--cyan);padding:4px 0 4px 14px;margin-bottom:12px}
+.updates .date{display:block;font-size:13px;font-weight:600;color:var(--navy)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.gallery .ph{margin:0}
+.back{padding-top:0}
+.back a{color:var(--navy);font-weight:600}
+
 /* ---------- Footer ---------- */
 .site-footer{background:var(--navy);color:#dbe9f5;font-size:14px}
 .foot{max-width:1100px;margin:0 auto;padding:48px 32px 24px;display:flex;flex-wrap:wrap;gap:32px}
