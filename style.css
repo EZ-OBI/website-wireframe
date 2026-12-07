@@ -24,15 +24,17 @@ h3{font-size:19px}
 
 /* ---------- Taskbar ---------- */
 /* Sizes that change with screen width */
-:root{--bar:88px;--menu:0px;--pad:32px;--hero-logo:280px}
+:root{--logo:351px;--bar:calc(var(--logo) / 3);--menu:0px;--pad:32px;--hero-logo:280px}
 html{scroll-behavior:smooth}
 #who-we-are{scroll-margin-top:calc(var(--bar) + var(--menu))}
 .taskbar{position:sticky;top:0;z-index:10;height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:clamp(16px,2.5vw,32px);padding:0 var(--pad);background:var(--navy);color:#fff}
 .taskbar a{text-decoration:none}
-/* The brand clips its own logo, so the logo can never spill onto the links */
-.brand{position:relative;width:calc(var(--bar) * 2);height:var(--bar);flex:none;display:flex;align-items:center;overflow:hidden}
-/* Logo is twice the bar height, so only its middle half shows inside the bar */
-.brand img{position:absolute;left:0;top:calc(var(--bar) / -2);width:calc(var(--bar) * 2);height:calc(var(--bar) * 2);max-width:none;border-radius:50%;clip-path:circle(48%)}
+/* The brand clips its own logo, so the logo can never spill onto the links.
+   It starts at the very left edge of the page (pulled back over the taskbar padding). */
+.brand{position:relative;width:calc(var(--logo) * .8);height:var(--bar);margin-left:calc(var(--pad) * -1);flex:none;display:flex;align-items:center;overflow:hidden}
+/* Logo is three times the bar height, so only its middle third shows inside the bar,
+   and its left fifth is tucked off the left edge of the page */
+.brand img{position:absolute;left:calc(var(--logo) / -5);top:calc(var(--logo) / -3);width:var(--logo);height:var(--logo);max-width:none;border-radius:50%}
 /* Organization name: official serif, all caps, not bold */
 .hero h1{font-family:"Trajan Pro","Cinzel","Book Antiqua",Palatino,Georgia,"Times New Roman",serif;font-weight:400;text-transform:uppercase;letter-spacing:.08em}
 .menu{display:flex;flex-wrap:nowrap;gap:clamp(12px,1.8vw,28px);align-items:center;justify-content:flex-end}
@@ -45,14 +47,14 @@ html{scroll-behavior:smooth}
 /* ---------- Front page hero ---------- */
 /* Same navy as the taskbar, logo on the left */
 .hero{min-height:580px;display:flex;align-items:center;justify-content:flex-start;gap:32px;padding:48px var(--pad);background:var(--navy);color:#fff}
-.hero img{width:var(--hero-logo);height:var(--hero-logo);border-radius:50%;clip-path:circle(48%);flex:none}
+.hero img{width:var(--hero-logo);height:var(--hero-logo);border-radius:50%;flex:none}
 .hero h1{font-size:clamp(26px,5vw,56px);margin:0;color:#fff}
 .hero h1 a{text-decoration:none;transition:color .25s}
 .hero h1 a:hover{color:var(--cyan)}
 
 /* Scroll effect (home page), run by script.js so it works in every browser:
    once the visitor starts scrolling, the big logo eases up into the taskbar and is tucked
-   in so only its middle half shows; scrolling back to the top sends it back down.
+   in so only its middle third shows; scrolling back to the top sends it back down.
    - body.logo-away   : big logo hidden (it is flying, or sitting in the taskbar)
    - body.logo-docked : small taskbar logo shown
    - body.scrolled    : big title faded out */
@@ -61,13 +63,13 @@ html{scroll-behavior:smooth}
 .home.logo-away .hero img{visibility:hidden}
 .home .hero h1{transition:opacity .4s ease,transform .4s ease}
 .home.scrolled .hero h1{opacity:0;transform:translateY(-40px)}
-/* The logo while it travels: the box crops its bottom so it lands as the middle half */
-.flying-logo{position:fixed;z-index:11;overflow:hidden;pointer-events:none;will-change:left,top,width,height}
-.flying-logo img{display:block;width:100%;height:auto;aspect-ratio:1;max-width:none;border-radius:50%;clip-path:circle(48%)}
+/* The logo while it travels: it flies whole, and script.js fades out the part that ends
+   up below the taskbar as it lands */
+.flying-logo{position:fixed;left:0;top:0;z-index:11;display:block;max-width:none;border-radius:50%;pointer-events:none}
 
 /* Tablets and small laptops: logo on top row, links on their own row below */
 @media (max-width:1024px){
-  :root{--bar:72px;--menu:44px}
+  :root{--logo:288px;--menu:44px}
   .taskbar{height:auto;flex-direction:column;align-items:stretch;gap:0}
   .menu{height:var(--menu);justify-content:flex-start;gap:clamp(8px,3vw,32px);border-top:1px solid rgba(255,255,255,.12);overflow-x:auto;scrollbar-width:none}
   .menu::-webkit-scrollbar{display:none}
@@ -78,7 +80,7 @@ html{scroll-behavior:smooth}
 
 /* Phones: smaller everything, logo above the title */
 @media (max-width:720px){
-  :root{--bar:64px;--menu:84px;--pad:16px;--hero-logo:190px}
+  :root{--logo:255px;--menu:84px;--pad:16px;--hero-logo:190px}
   .menu{height:auto;flex-wrap:wrap;justify-content:center;gap:2px 14px;padding:6px 4px 8px;overflow:visible}
   .menu a{font-size:clamp(12px,3.5vw,15px)}
   .menu a:first-child,.menu a:last-child{margin:0}
@@ -137,7 +139,7 @@ article.card .tag{margin-bottom:8px}
 .foot p{margin:0 0 8px}
 .foot a{text-decoration:none}
 .foot a:hover{color:var(--cyan);text-decoration:underline}
-.foot-logo{width:64px;height:64px;border-radius:50%;clip-path:circle(48%)}
+.foot-logo{width:64px;height:64px;border-radius:50%}
 .foot-name{font-family:"Book Antiqua",Palatino,Georgia,serif;text-transform:uppercase;letter-spacing:.08em;color:#fff;font-size:16px}
 .copy{border-top:1px solid rgba(255,255,255,.12);margin:0;padding:16px 32px;text-align:center;font-size:13px}
 
