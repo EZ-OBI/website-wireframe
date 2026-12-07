@@ -1,0 +1,156 @@
+/* Okohia Progressive Union - theme taken from the logo */
+:root{
+  --navy:#0b1230;
+  --sky:#29b6f6;
+  --cyan:#4fc3f7;
+  --pale:#e3f6ff;
+  --text:#223;
+  --line:#bcd;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--text);background:#fff;line-height:1.6}
+img{max-width:100%}
+a{color:inherit}
+/* Keyboard users: clear focus ring, and a "Skip to content" link that appears on Tab */
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.skip{position:absolute;left:8px;top:-60px;z-index:20;background:#fff;color:var(--navy);padding:10px 16px;border-radius:8px;font-weight:600}
+.skip:focus{top:8px}
+.wrap{max-width:1100px;margin:0 auto;padding:48px 32px}
+/* All headings use the serif font (the big home-page title has its own style below) */
+h1,h2,h3{color:var(--navy);margin:0 0 12px;line-height:1.2;font-family:"Book Antiqua",Palatino,Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:.02em}
+h1{font-size:44px}
+h2{font-size:26px}
+h3{font-size:19px}
+
+/* ---------- Taskbar ---------- */
+/* Sizes that change with screen width */
+:root{--bar:88px;--menu:0px;--pad:32px;--hero-logo:280px}
+html{scroll-behavior:smooth}
+#who-we-are{scroll-margin-top:calc(var(--bar) + var(--menu))}
+.taskbar{position:sticky;top:0;z-index:10;height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:clamp(16px,2.5vw,32px);padding:0 var(--pad);background:var(--navy);color:#fff}
+.taskbar a{text-decoration:none}
+/* The brand clips its own logo, so the logo can never spill onto the links */
+.brand{position:relative;width:calc(var(--bar) * 2);height:var(--bar);flex:none;display:flex;align-items:center;overflow:hidden}
+/* Logo is twice the bar height, so only its middle half shows inside the bar */
+.brand img{position:absolute;left:0;top:calc(var(--bar) / -2);width:calc(var(--bar) * 2);height:calc(var(--bar) * 2);max-width:none;border-radius:50%;clip-path:circle(48%)}
+/* Organization name: official serif, all caps, not bold */
+.hero h1{font-family:"Trajan Pro","Cinzel","Book Antiqua",Palatino,Georgia,"Times New Roman",serif;font-weight:400;text-transform:uppercase;letter-spacing:.08em}
+.menu{display:flex;flex-wrap:nowrap;gap:clamp(12px,1.8vw,28px);align-items:center;justify-content:flex-end}
+.menu a{font-size:clamp(13px,1.35vw,16px);padding:8px 4px;border-bottom:2px solid transparent;white-space:nowrap;color:#fff;transition:border-color .25s,color .25s}
+.menu a:hover{color:var(--cyan)}
+.menu a:hover,.menu a.active{border-bottom-color:var(--cyan)}
+.menu a.donate{background:var(--cyan);color:var(--navy);border-radius:99px;padding:6px 14px;border-bottom:0;font-weight:600}
+.menu a.donate:hover,.menu a.donate.active{background:#fff;color:var(--navy)}
+
+/* ---------- Front page hero ---------- */
+/* Same navy as the taskbar, logo on the left */
+.hero{min-height:580px;display:flex;align-items:center;justify-content:flex-start;gap:32px;padding:48px var(--pad);background:var(--navy);color:#fff}
+.hero img{width:var(--hero-logo);height:var(--hero-logo);border-radius:50%;clip-path:circle(48%);flex:none}
+.hero h1{font-size:clamp(26px,5vw,56px);margin:0;color:#fff}
+.hero h1 a{text-decoration:none;transition:color .25s}
+.hero h1 a:hover{color:var(--cyan)}
+
+/* Scroll effect (home page), run by script.js so it works in every browser:
+   once the visitor starts scrolling, the big logo eases up into the taskbar and is tucked
+   in so only its middle half shows; scrolling back to the top sends it back down.
+   - body.logo-away   : big logo hidden (it is flying, or sitting in the taskbar)
+   - body.logo-docked : small taskbar logo shown
+   - body.scrolled    : big title faded out */
+.home.js .brand{opacity:0}
+.home.logo-docked .brand{opacity:1}
+.home.logo-away .hero img{visibility:hidden}
+.home .hero h1{transition:opacity .4s ease,transform .4s ease}
+.home.scrolled .hero h1{opacity:0;transform:translateY(-40px)}
+/* The logo while it travels: the box crops its bottom so it lands as the middle half */
+.flying-logo{position:fixed;z-index:11;overflow:hidden;pointer-events:none;will-change:left,top,width,height}
+.flying-logo img{display:block;width:100%;height:auto;aspect-ratio:1;max-width:none;border-radius:50%;clip-path:circle(48%)}
+
+/* Tablets and small laptops: logo on top row, links on their own row below */
+@media (max-width:1024px){
+  :root{--bar:72px;--menu:44px}
+  .taskbar{height:auto;flex-direction:column;align-items:stretch;gap:0}
+  .menu{height:var(--menu);justify-content:flex-start;gap:clamp(8px,3vw,32px);border-top:1px solid rgba(255,255,255,.12);overflow-x:auto;scrollbar-width:none}
+  .menu::-webkit-scrollbar{display:none}
+  .menu a:first-child{margin-left:auto}
+  .menu a:last-child{margin-right:auto}
+  .menu a{font-size:clamp(12px,1.9vw,16px);padding:6px 2px}
+}
+
+/* Phones: smaller everything, logo above the title */
+@media (max-width:720px){
+  :root{--bar:64px;--menu:84px;--pad:16px;--hero-logo:190px}
+  .menu{height:auto;flex-wrap:wrap;justify-content:center;gap:2px 14px;padding:6px 4px 8px;overflow:visible}
+  .menu a{font-size:clamp(12px,3.5vw,15px)}
+  .menu a:first-child,.menu a:last-child{margin:0}
+  .hero{min-height:0;flex-direction:column;align-items:flex-start;gap:20px;padding:32px var(--pad) 40px}
+}
+
+/* ---------- Mission & vision ---------- */
+.two{display:flex;flex-wrap:wrap;gap:24px}
+.two>div{flex:1 1 400px;border-radius:16px;padding:32px}
+.mission{background:var(--navy);color:#dbe9f5}
+.mission h2{color:var(--cyan)}
+.vision{background:var(--pale);border:1px solid var(--cyan)}
+
+/* ---------- Page banner: group photo blurred into white ---------- */
+.banner{position:relative;height:300px;overflow:hidden}
+.banner .photo{position:absolute;inset:-20px;background:linear-gradient(135deg,var(--cyan),var(--sky) 50%,#1a2a6c);filter:blur(10px);opacity:.55}
+/* To use a real picture: .banner .photo{background:url("group.jpg") center/cover;} */
+.banner-end{height:260px}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,#fff)}
+/* Content after the banner sits above its white fade, so headings are never washed out */
+.banner~*{position:relative;z-index:1}
+.page-title{max-width:1100px;margin:-170px auto 0;padding:0 32px;position:relative;z-index:1}
+.page-title p{margin:8px 0 0;font-size:18px;color:#334}
+
+/* ---------- Cards, people, stats ---------- */
+.grid{display:flex;flex-wrap:wrap;gap:24px}
+.grid>h2{flex:1 1 100%}
+.card{flex:1 1 300px;border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff}
+.ph{height:150px;background:var(--pale);border:2px dashed var(--cyan);display:flex;align-items:center;justify-content:center;font-size:13px;color:#334;margin-bottom:14px}
+.tag{display:inline-block;background:var(--cyan);color:var(--navy);padding:4px 12px;border-radius:99px;font-size:13px}
+.person{flex:1 1 200px;text-align:center}
+.person .avatar{width:130px;height:130px;border-radius:50%;margin:0 auto 10px;background:var(--pale);border:2px solid var(--cyan)}
+.person b{display:block;color:var(--navy)}
+.person span{font-size:14px;color:#334}
+.stat{flex:1 1 200px;background:var(--navy);color:#fff;border-radius:12px;padding:28px;text-align:center}
+.stat strong{display:block;font-size:38px;color:var(--cyan)}
+
+/* ---------- Buttons & misc ---------- */
+.btn{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;border-radius:8px;padding:14px 28px;font-weight:600;transition:background .25s}
+.btn:hover{background:#1a2a6c}
+.vision .btn,.mission .btn{margin-top:8px}
+.mission .btn{background:var(--cyan);color:var(--navy)}
+.narrow{max-width:760px}
+.gform{width:100%;height:900px;border:0;margin:16px 0}
+.info a{color:var(--navy);font-weight:600}
+.mission a{color:var(--cyan)}
+.event .date{display:inline-block;background:var(--navy);color:var(--cyan);padding:4px 12px;border-radius:6px;font-size:13px;font-weight:600;margin-bottom:10px}
+.map{height:320px}
+article.card .tag{margin-bottom:8px}
+
+/* ---------- Footer ---------- */
+.site-footer{background:var(--navy);color:#dbe9f5;font-size:14px}
+.foot{max-width:1100px;margin:0 auto;padding:48px 32px 24px;display:flex;flex-wrap:wrap;gap:32px}
+.foot>div{flex:1 1 200px}
+.foot h3{color:#fff;font-size:16px;margin-bottom:10px}
+.foot p{margin:0 0 8px}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--cyan);text-decoration:underline}
+.foot-logo{width:64px;height:64px;border-radius:50%;clip-path:circle(48%)}
+.foot-name{font-family:"Book Antiqua",Palatino,Georgia,serif;text-transform:uppercase;letter-spacing:.08em;color:#fff;font-size:16px}
+.copy{border-top:1px solid rgba(255,255,255,.12);margin:0;padding:16px 32px;text-align:center;font-size:13px}
+
+@media (max-width:720px){
+  .wrap{padding:36px 16px}
+  .page-title{padding:0 16px}
+  .foot{padding:36px 16px 16px}
+  h1{font-size:32px}
+  h2{font-size:22px}
+}
+
+/* Visitors who ask their device for less motion get no scroll animations */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
