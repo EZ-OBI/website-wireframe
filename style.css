@@ -14,8 +14,7 @@
   /* Colours from the logo */
   --green:#1e7a3c;        /* main colour: taskbar, buttons */
   --green-dark:#135228;   /* headings, hero, footer */
-  --gold:#e4c84a;         /* highlights */
-  --red:#d62828;          /* Donate only */
+  --gold:#e4c84a;         /* highlights and the Donate button */
   --soft:#f7f6f2;         /* light warm grey panels */
   --text:#1d1d1b;
   --muted:#4a4a45;
@@ -57,7 +56,7 @@ h3{font-size:19px;letter-spacing:-.01em}
 
 /* ---------- Taskbar ---------- */
 html{scroll-behavior:smooth}
-#who-we-are{scroll-margin-top:calc(var(--bar) + var(--menu))}
+#who-we-are,main h2[id]{scroll-margin-top:calc(var(--bar) + var(--menu) + 16px)}
 .taskbar{position:sticky;top:0;z-index:10;height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:clamp(16px,2.5vw,32px);padding:0 var(--pad);background:var(--green);color:#fff;
   box-shadow:0 1px 0 rgba(0,0,0,.08);transition:height .3s ease,box-shadow .3s ease}
 /* While shrunk, the page keeps the full taskbar's space, so nothing below jumps */
@@ -82,18 +81,22 @@ html{scroll-behavior:smooth}
 .menu a,.sub-toggle{font:inherit;font-size:clamp(13px,1.3vw,15.5px);font-weight:500;padding:8px 4px;border:0;border-bottom:2px solid transparent;white-space:nowrap;color:#fff;background:none;cursor:pointer;transition:border-color .25s,color .25s}
 .menu a:hover,.sub-toggle:hover{color:var(--gold)}
 .menu a:hover,.menu a.active,.sub-toggle.active{border-bottom-color:var(--gold)}
-.menu a.donate{background:var(--red);color:#fff;border-radius:99px;padding:7px 18px;border-bottom:0;font-weight:600;transition:background .25s,color .25s}
-.menu a.donate:hover,.menu a.donate.active{background:#fff;color:var(--red)}
+.menu a.donate{background:var(--gold);color:var(--green-dark);border-radius:99px;padding:7px 18px;border-bottom:0;font-weight:600;transition:background .25s,color .25s}
+.menu a.donate:hover,.menu a.donate.active{background:#fff;color:var(--green-dark)}
 
-/* "About ▾" dropdown: opens on hover, keyboard focus, or click/tap */
+/* "About ▾" / "Impact ▾" dropdowns: open on click/tap or keyboard, and on hover where there is a mouse */
 .has-sub{position:relative}
 .sub-toggle{display:inline-flex;align-items:center;gap:4px}
 .sub-toggle svg{width:12px;height:12px;transition:transform .25s}
 .has-sub.open .sub-toggle svg{transform:rotate(180deg)}
 .submenu{position:absolute;left:-12px;top:100%;padding-top:10px;min-width:200px;display:none}
 .submenu-inner{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow-hover);padding:var(--s1);display:flex;flex-direction:column}
+/* Without JavaScript: open on hover or keyboard focus */
 .has-sub:hover .submenu,.has-sub:focus-within .submenu,.has-sub.open .submenu{display:block}
-.js .has-sub:not(.open):not(:hover) .submenu{display:none}
+/* With JavaScript: open only when clicked/tapped (script.js), or hovered with a real mouse.
+   (On touch screens a tapped button stays "hovered", which would stop a second tap closing it.) */
+.js .has-sub:not(.open) .submenu{display:none}
+@media (hover:hover){.js .has-sub:hover .submenu{display:block}}
 .menu .submenu a{color:var(--text);border:0;border-radius:8px;padding:10px 14px;font-size:15px}
 .menu .submenu a:hover{background:var(--soft);color:var(--green-dark)}
 .menu .submenu a.active{color:var(--green-dark);font-weight:600;background:var(--soft)}
@@ -163,10 +166,15 @@ html{scroll-behavior:smooth}
   .js .menu a.active{color:var(--gold);border-bottom-color:rgba(255,255,255,.12)}
   /* Donate sits on its own at the bottom of the phone menu */
   .js .menu a.donate{order:1;align-self:flex-start;margin-top:var(--s3);padding:12px 28px;border-bottom:0}
-  /* Inside the phone menu the About group is always open, listed under a small label */
-  .js .has-sub .submenu,.js .has-sub:not(.open):not(:hover) .submenu{display:block;position:static;padding:0;min-width:0}
-  .js .sub-toggle{width:100%;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.65);pointer-events:none;padding:14px 4px 4px;border:0}
-  .js .sub-toggle svg{display:none}
+  /* In the phone menu, About and Impact are rows with an arrow; tapping one opens its pages
+     underneath (and closes the other). The one holding the current page shows in gold. */
+  .js .has-sub .submenu{position:static;padding:0;min-width:0}
+  .js .menu .has-sub:not(.open) .submenu{display:none}
+  .js .menu .has-sub.open .submenu{display:block}
+  .js .sub-toggle{width:100%;justify-content:space-between}
+  .js .sub-toggle.active{color:var(--gold);border-bottom-color:rgba(255,255,255,.12)}
+  .js .sub-toggle svg{width:18px;height:18px}
+  .js .has-sub.open .sub-toggle{border-bottom-color:transparent}
   .js .submenu-inner{background:none;box-shadow:none;padding:0}
   .js .menu .submenu a{color:#fff;font-size:20px;border-radius:0;padding:14px 4px 14px 16px}
   .js .menu .submenu a:hover{background:none;color:var(--gold)}
@@ -175,6 +183,17 @@ html{scroll-behavior:smooth}
 }
 /* The page behind the open phone menu does not scroll */
 html.menu-open{overflow:hidden}
+
+/* ---------- Bounce at the top (script.js) ---------- */
+/* Our own bounce replaces the browser's: same feel on every device */
+html{overscroll-behavior-y:none}
+/* The space that opens above the content while stretched is filled with the colour of the
+   top of the page, so it looks like the banner (or, on the home page, the hero) stretching */
+main{position:relative}
+main::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:120px;pointer-events:none;
+  background:linear-gradient(90deg,var(--gold),var(--green) 69%,#196836);opacity:.5}
+/* (on the solid green it overlaps the hero by 1px so no hairline can show) */
+.home main::before{background:var(--green-dark);opacity:1;bottom:calc(100% - 1px)}
 
 /* ---------- Mission & vision ---------- */
 .two{display:flex;flex-wrap:wrap;gap:var(--s3)}
@@ -197,6 +216,10 @@ html.menu-open{overflow:hidden}
 /* ---------- Cards, people, stats ---------- */
 .grid{display:flex;flex-wrap:wrap;gap:var(--s3)}
 .grid>h2{flex:1 1 100%}
+.grid>.grid-more{flex:1 1 100%;margin:0}
+/* Causes: an even grid, so a last odd card never stretches across the page */
+.causes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.causes-grid>h2{grid-column:1/-1}
 .card{flex:1 1 300px;border:1px solid var(--line);border-radius:var(--radius);padding:var(--s3);background:#fff;box-shadow:var(--shadow)}
 .ph{height:150px;background:var(--soft);border:2px dashed #c9c5b8;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--muted);margin-bottom:var(--s2)}
 .tag{display:inline-block;background:var(--gold);color:var(--text);padding:4px 12px;border-radius:99px;font-size:13px;font-weight:500}
@@ -212,6 +235,17 @@ html.menu-open{overflow:hidden}
 /* Contact cards: line icon above each heading */
 .info .icon{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--soft);color:var(--green);margin-bottom:var(--s2)}
 .info .icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- Our History: timeline of milestones ---------- */
+.history-photo{height:300px;margin-top:var(--s3)}
+.timeline{list-style:none;margin:var(--s3) 0 0;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.timeline li{position:relative;padding:0 0 var(--s4) var(--s5)}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;background:var(--gold);border:3px solid #fff;box-shadow:0 0 0 2px var(--green)}
+.timeline .tl-year{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--green);margin-bottom:4px}
+.timeline h3{margin-bottom:6px}
+.timeline p{margin:0}
 
 /* ---------- Buttons & misc ---------- */
 .btn{display:inline-block;background:var(--green);color:#fff;text-decoration:none;border-radius:var(--radius);padding:14px 28px;font-weight:600;transition:background .25s,box-shadow .25s}
@@ -235,6 +269,26 @@ article.card .tag{margin-bottom:8px}
 .project-card:focus-within{outline:3px solid var(--green);outline-offset:3px}
 .project-card h3 a:focus-visible{outline:0}
 .project-card .more{font-size:14px;font-weight:600;color:var(--green);margin-left:8px}
+/* ---------- Home page: projects in a sliding view ---------- */
+.slider-head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s2);margin-bottom:var(--s2)}
+.slider-head h2{margin:0}
+.slider-nav{display:flex;gap:var(--s1)}
+.slider-nav[hidden]{display:none}
+.slider-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--green-dark);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--shadow);transition:background .25s,color .25s,border-color .25s,opacity .25s}
+.slider-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.slider-btn:hover:not(:disabled){background:var(--green);border-color:var(--green);color:#fff}
+.slider-btn:disabled{opacity:.35;cursor:default}
+/* The track scrolls sideways and snaps to each card; the padding leaves room for card shadows */
+.slider-track{display:flex;gap:var(--s3);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;
+  padding:8px 6px 24px;margin:-8px -6px -8px;scroll-padding-left:6px;cursor:grab}
+.slider-track::-webkit-scrollbar{display:none}
+.slider-track.dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto;user-select:none}
+/* About two and a half cards show at once, so it is clear there are more to slide to */
+.slider-track>.card{flex:0 0 calc((100% - 2 * var(--s3)) / 2.4);scroll-snap-align:start}
+.slider-more{margin:var(--s2) 0 0}
+@media (max-width:1024px){.slider-track>.card{flex-basis:calc((100% - var(--s3)) / 1.6)}}
+@media (max-width:720px){.slider-track>.card{flex-basis:85%}}
+
 /* A single project's page */
 .crumbs{font-size:14px;margin-bottom:8px;color:var(--muted)}
 .crumbs a{color:var(--green-dark);font-weight:600}

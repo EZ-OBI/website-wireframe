@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- SETUP: replace [LGA] and [State] in the title, descriptions and "Who we are" text below -->
+  <!-- SETUP: replace [LGA] and [State] in the title and descriptions below -->
   <title>Okohia Progressive Union, Federated (OPU) – [LGA], [State], Nigeria</title>
-  <meta name="description" content="Okohia Progressive Union, Federated (OPU) – the union of Okohia people at home and abroad, in [LGA], [State], Nigeria. Who we are, our mission and our vision.">
+  <meta name="description" content="Okohia Progressive Union, Federated (OPU) – the union of Okohia people at home and abroad, in [LGA], [State], Nigeria. Our projects, news, and how to join or support the union.">
   <meta name="theme-color" content="#1e7a3c">
   <meta property="og:title" content="Okohia Progressive Union, Federated (OPU) – [LGA], [State], Nigeria">
-  <meta property="og:description" content="Okohia Progressive Union, Federated (OPU) – the union of Okohia people at home and abroad, in [LGA], [State], Nigeria. Who we are, our mission and our vision.">
+  <meta property="og:description" content="Okohia Progressive Union, Federated (OPU) – the union of Okohia people at home and abroad, in [LGA], [State], Nigeria. Our projects, news, and how to join or support the union.">
   <meta property="og:image" content="logo.png">
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -17,19 +17,25 @@
 <body class="home">
   <a class="skip" href="#main">Skip to content</a>
   <header class="taskbar">
-    <div class="brand"><a href="index.html#who-we-are" aria-label="Okohia Progressive Union (OPU) – home"><img src="logo.webp" alt=""></a></div>
-    <a class="bar-name" href="index.html#who-we-are" tabindex="-1" aria-hidden="true"><span>Okohia</span> <span>Progressive</span> <span>Union</span></a>
+    <div class="brand"><a href="index.html" aria-label="Okohia Progressive Union (OPU) – home"><img src="logo.webp" alt=""></a></div>
+    <a class="bar-name" href="index.html" tabindex="-1" aria-hidden="true"><span>Okohia</span> <span>Progressive</span> <span>Union</span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><svg class="i-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     <nav class="menu" id="site-menu" aria-label="Main">
       <div class="has-sub">
-        <button class="sub-toggle active" type="button" aria-expanded="false" aria-controls="sub-about">About <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-about">About <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="submenu" id="sub-about"><div class="submenu-inner">
-          <a href="index.html" class="active" aria-current="page">About Us</a>
+          <a href="about.html">About Us</a>
+          <a href="history.html">Our History</a>
           <a href="executives.html">Executives</a>
-          <a href="impact.html">Impact</a>
         </div></div>
       </div>
-      <a href="projects.html">Projects</a>
+      <div class="has-sub">
+        <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-impact">Impact <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="submenu" id="sub-impact"><div class="submenu-inner">
+          <a href="causes.html">Causes</a>
+          <a href="projects.html">Projects</a>
+        </div></div>
+      </div>
       <a href="news.html">News &amp; Events</a>
       <a href="contact.html">Contact</a>
       <a href="donate.html" class="donate">Donate</a>
@@ -41,13 +47,37 @@
     <img src="logo.webp" alt="Okohia Progressive Union logo">
     <h1><a href="join.html">Okohia Progressive Union</a></h1>
   </section>
-  <section class="wrap" id="who-we-are">
-    <h2>Who we are</h2>
-    <p><strong>Okohia Progressive Union, Federated (OPU)</strong> is the union of Okohia people in [LGA], [State], Nigeria, at home and abroad. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+  <section class="wrap intro">
+    <h2>Welcome</h2>
+    <p>[Two or three sentences welcoming visitors: who the union is, and what this website offers – projects, news, membership and ways to support.]</p>
+    <p><a class="btn" href="about.html">About us</a></p>
   </section>
-  <section class="wrap two">
-    <div class="mission"><h2>Our Mission</h2><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p></div>
-    <div class="vision"><h2>Our Vision</h2><p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p></div>
+  <section class="wrap grid" aria-labelledby="home-impact">
+    <h2 id="home-impact">Our impact</h2>
+    <!-- SETUP: these figures are copies of the ones on causes.html ("Our impact in numbers").
+         When you update a figure there, update it here too. -->
+    <div class="stat"><strong>[00]</strong>Stat label</div>
+    <div class="stat"><strong>[00]</strong>Stat label</div>
+    <div class="stat"><strong>[00]</strong>Stat label</div>
+    <div class="stat"><strong>[00]</strong>Stat label</div>
+    <p class="grid-more"><a class="btn" href="causes.html#impact-h">See our causes and impact</a></p>
+  </section>
+  <section class="wrap slider" aria-labelledby="home-stories">
+    <div class="slider-head">
+      <h2 id="home-stories">Stories</h2>
+      <div class="slider-nav">
+        <button class="slider-btn prev" type="button" aria-label="Previous stories" aria-controls="home-stories-track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="slider-btn next" type="button" aria-label="Next stories" aria-controls="home-stories-track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <!-- SETUP: these cards are copies of the ones under "Stories & Gallery" on causes.html.
+         When you add or change a story there, copy the same card here too. -->
+    <div class="slider-track" id="home-stories-track" tabindex="0" aria-label="Stories – scroll sideways for more">
+      <div class="card"><div class="ph">[ MEDIA ]</div></div>
+      <div class="card"><div class="ph">[ MEDIA ]</div></div>
+      <div class="card"><div class="ph">[ MEDIA ]</div></div>
+    </div>
+    <p class="slider-more"><a class="btn" href="causes.html#stories-gallery">See all stories</a></p>
   </section>
   <div class="banner banner-end" aria-hidden="true"><div class="photo"></div></div>
   </main>
